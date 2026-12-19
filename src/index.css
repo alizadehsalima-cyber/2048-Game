@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@theme {
+  --color-primary: #0f4c5c;
+  --color-secondary: #2a9d8f;
+  --color-background: #eaf7f1;
+  --color-tile-2: #f7f9f8;
+  --color-tile-4: #eaf7f1;
+  --color-tile-8: #72dce0;
+  --color-tile-16: #90cdf4;
+  --color-tile-32: #64b5f6;
+  --color-tile-64: #b388ff;
+  --color-tile-128: #f6c667;
+
+  --font-outFit: "Outfit", sans-serif;
+}

@@ -1,0 +1,5 @@
+[33mcommit 28e9610b5a738240d468cd311da93d209b0298d6[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: alizadehsalima-cyber <alizadehsalima@gmail.com>
+Date:   Sat Dec 19 11:09:10 2026 +0330
+
+    Creating a project and implementing movement and addition functions for the four directions: up, right, down, and left.
