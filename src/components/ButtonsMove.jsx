@@ -13,7 +13,9 @@ import {
   mergeTop,
   moveBottom,
   mergeBottom,
+  addNumToBoard,
 } from "../helper";
+import { useEffect } from "react";
 
 export default function ButtonsMove({ boardNumbers, setBoardNumbers }) {
   function handelClickRight() {
@@ -22,6 +24,10 @@ export default function ButtonsMove({ boardNumbers, setBoardNumbers }) {
     updatedBoard = mergeRight(updatedBoard, boardNumbers.length);
 
     updatedBoard = moveRight(boardNumbers, updatedBoard);
+    setTimeout(() => {
+      updatedBoard = addNumToBoard(updatedBoard);
+      setBoardNumbers(updatedBoard);
+    }, 500);
 
     setBoardNumbers(updatedBoard);
   }
@@ -29,6 +35,10 @@ export default function ButtonsMove({ boardNumbers, setBoardNumbers }) {
     let updatedBoard = moveLeft(boardNumbers);
     updatedBoard = mergeLeft(updatedBoard, boardNumbers.length);
     updatedBoard = moveLeft(boardNumbers, updatedBoard);
+    setTimeout(() => {
+      updatedBoard = addNumToBoard(updatedBoard);
+      setBoardNumbers(updatedBoard);
+    }, 500);
     setBoardNumbers(updatedBoard);
   }
 
@@ -36,6 +46,12 @@ export default function ButtonsMove({ boardNumbers, setBoardNumbers }) {
     let updatedBoard = moveTop(boardNumbers);
     updatedBoard = mergeTop(updatedBoard);
     updatedBoard = moveTop(boardNumbers, updatedBoard);
+
+    //console.log(updatedBoard);
+    setTimeout(() => {
+      updatedBoard = addNumToBoard(updatedBoard);
+      setBoardNumbers(updatedBoard);
+    }, 500);
     setBoardNumbers(updatedBoard);
   }
 
@@ -43,11 +59,26 @@ export default function ButtonsMove({ boardNumbers, setBoardNumbers }) {
     let updatedBoard = moveBottom(boardNumbers);
     updatedBoard = mergeBottom(updatedBoard);
     updatedBoard = moveBottom(boardNumbers, updatedBoard);
+    setTimeout(() => {
+      updatedBoard = addNumToBoard(updatedBoard);
+      setBoardNumbers(updatedBoard);
+    }, 500);
     setBoardNumbers(updatedBoard);
   }
+
+  // useEffect(function () {
+  //   document.addEventListener("keydown", function (e) {
+  //     if (e.key === "ArrowLeft") handelClickLeft();
+  //     if (e.key === "ArrowRight") handelClickRight();
+  //     if (e.key === "ArrowUp") handelClickTop();
+  //     if (e.key === "ArrowDown") handelClickBottom();
+  //     //console.log(e.key);
+  //   });
+  // }, []);
+
   const styleBtn = "w-fit h-fit rounded-md bg-[#d557cb]";
   return (
-    <div className=" grid grid-cols-3 grid-rows-3 w-fit">
+    <div className=" grid grid-cols-3 grid-rows-3 w-fit mx-auto">
       <button
         onClick={handelClickRight}
         className={` p-2  row-start-2 row-end-3 col-start-3 col-end-4 ${styleBtn} `}

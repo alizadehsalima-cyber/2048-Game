@@ -122,3 +122,39 @@ export function mergeBottom(currentBoard) {
 
   return tempBoard;
 }
+
+export function generatingRandomNumbers(numberCount) {
+  const numbers = [];
+  for (let i = 0; i < numberCount; i++) {
+    const randomNum = Math.random() * 16;
+    Math.floor(randomNum);
+    numbers.push(Math.floor(randomNum));
+  }
+  return numbers;
+}
+
+export function createInitialArray() {
+  const randomNum = generatingRandomNumbers(2);
+  const arr = Array.from({ length: 16 }, (cur, i) => {
+    if (i === randomNum[0] || i === randomNum[1]) {
+      return 2;
+    } else {
+      return 0;
+    }
+  });
+  return arr;
+}
+
+export function addNumToBoard(updatedBoard) {
+  let randomNum;
+  do {
+    randomNum = generatingRandomNumbers(1)[0];
+  } while (updatedBoard[randomNum]);
+  const select = Math.random();
+  const addNewNum = Array.from(updatedBoard, (cur, i) => {
+    if (i === randomNum) return select > 0.9 ? 4 : 2;
+
+    return cur;
+  });
+  return addNewNum;
+}

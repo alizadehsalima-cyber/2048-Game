@@ -5,7 +5,23 @@ export default function Board({ boardNumbers }) {
         <div
           key={i}
           id="1"
-          className={`bg-white flex items-center justify-center text-2xl font-extrabold `}
+          className={`${
+            el === 0
+              ? "bg-white"
+              : el === 2
+                ? "bg-tile-2"
+                : el === 4
+                  ? "bg-tile-4"
+                  : el === 8
+                    ? "bg-tile-8"
+                    : el === 16
+                      ? "bg-tile-16"
+                      : el === 32
+                        ? "bg-tile-32"
+                        : el === 64
+                          ? "bg-tile-64"
+                          : "bg-red"
+          } flex items-center justify-center text-2xl font-extrabold `}
         >
           {el ? el : ""}
         </div>
