@@ -123,20 +123,21 @@ export function mergeBottom(currentBoard) {
   return tempBoard;
 }
 
-export function generatingRandomNumbers(numberCount) {
-  const numbers = [];
-  for (let i = 0; i < numberCount; i++) {
-    const randomNum = Math.random() * 16;
-    Math.floor(randomNum);
-    numbers.push(Math.floor(randomNum));
-  }
-  return numbers;
+export function generateRandomNumber(lessThan) {
+  const randomNum = Math.random() * lessThan;
+  const number = Math.floor(randomNum);
+
+  return number;
 }
 
 export function createInitialArray() {
-  const randomNum = generatingRandomNumbers(2);
+  const randomNum1 = generateRandomNumber(16);
+  let randomNum2;
+  do {
+    randomNum2 = generateRandomNumber(16);
+  } while (randomNum1 === randomNum2);
   const arr = Array.from({ length: 16 }, (cur, i) => {
-    if (i === randomNum[0] || i === randomNum[1]) {
+    if (i === randomNum1 || i === randomNum2) {
       return 2;
     } else {
       return 0;
@@ -148,7 +149,7 @@ export function createInitialArray() {
 export function addNumToBoard(updatedBoard) {
   let randomNum;
   do {
-    randomNum = generatingRandomNumbers(1)[0];
+    randomNum = generateRandomNumber(16);
   } while (updatedBoard[randomNum]);
   const select = Math.random();
   const addNewNum = Array.from(updatedBoard, (cur, i) => {

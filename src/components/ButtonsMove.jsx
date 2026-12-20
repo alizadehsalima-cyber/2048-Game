@@ -1,80 +1,83 @@
+import { useEffect } from "react";
 import {
   FaArrowDown,
   FaArrowLeft,
   FaArrowRight,
   FaArrowUp,
 } from "react-icons/fa";
-import {
-  moveRight,
-  mergeRight,
-  moveLeft,
-  mergeLeft,
-  moveTop,
-  mergeTop,
-  moveBottom,
-  mergeBottom,
-  addNumToBoard,
-} from "../helper";
-import { useEffect } from "react";
 
-export default function ButtonsMove({ boardNumbers, setBoardNumbers }) {
+const timeAddNewNum = 400;
+export default function ButtonsMove({ dispatch }) {
   function handelClickRight() {
-    let updatedBoard = moveRight(boardNumbers);
+    dispatch({ type: "move-right" });
 
-    updatedBoard = mergeRight(updatedBoard, boardNumbers.length);
-
-    updatedBoard = moveRight(boardNumbers, updatedBoard);
     setTimeout(() => {
-      updatedBoard = addNumToBoard(updatedBoard);
-      setBoardNumbers(updatedBoard);
-    }, 500);
-
-    setBoardNumbers(updatedBoard);
+      dispatch({ type: "add-new-number" });
+    }, timeAddNewNum);
   }
   function handelClickLeft() {
-    let updatedBoard = moveLeft(boardNumbers);
-    updatedBoard = mergeLeft(updatedBoard, boardNumbers.length);
-    updatedBoard = moveLeft(boardNumbers, updatedBoard);
+    dispatch({ type: "move-left" });
+
     setTimeout(() => {
-      updatedBoard = addNumToBoard(updatedBoard);
-      setBoardNumbers(updatedBoard);
-    }, 500);
-    setBoardNumbers(updatedBoard);
+      dispatch({ type: "add-new-number" });
+    }, timeAddNewNum);
   }
 
   function handelClickTop() {
-    let updatedBoard = moveTop(boardNumbers);
-    updatedBoard = mergeTop(updatedBoard);
-    updatedBoard = moveTop(boardNumbers, updatedBoard);
+    dispatch({ type: "move-up" });
 
-    //console.log(updatedBoard);
     setTimeout(() => {
-      updatedBoard = addNumToBoard(updatedBoard);
-      setBoardNumbers(updatedBoard);
-    }, 500);
-    setBoardNumbers(updatedBoard);
+      dispatch({ type: "add-new-number" });
+    }, timeAddNewNum);
   }
 
   function handelClickBottom() {
-    let updatedBoard = moveBottom(boardNumbers);
-    updatedBoard = mergeBottom(updatedBoard);
-    updatedBoard = moveBottom(boardNumbers, updatedBoard);
+    dispatch({ type: "move-down" });
+
     setTimeout(() => {
-      updatedBoard = addNumToBoard(updatedBoard);
-      setBoardNumbers(updatedBoard);
-    }, 500);
-    setBoardNumbers(updatedBoard);
+      dispatch({ type: "add-new-number" });
+    }, timeAddNewNum);
   }
 
-  // useEffect(function () {
-  //   document.addEventListener("keydown", function (e) {
-  //     if (e.key === "ArrowLeft") handelClickLeft();
-  //     if (e.key === "ArrowRight") handelClickRight();
-  //     if (e.key === "ArrowUp") handelClickTop();
-  //     if (e.key === "ArrowDown") handelClickBottom();
-  //     //console.log(e.key);
-  //   });
-  // }, []);
+  useEffect(
+    function () {
+      function handleKeyDown(e) {
+        if (e.key === "ArrowLeft") {
+          dispatch({ type: "move-left" });
+
+          setTimeout(() => {
+            dispatch({ type: "add-new-number" });
+          }, timeAddNewNum);
+        }
+        if (e.key === "ArrowRight") {
+          dispatch({ type: "move-right" });
+
+          setTimeout(() => {
+            dispatch({ type: "add-new-number" });
+          }, timeAddNewNum);
+        }
+        if (e.key === "ArrowUp") {
+          dispatch({ type: "move-up" });
+
+          setTimeout(() => {
+            dispatch({ type: "add-new-number" });
+          }, timeAddNewNum);
+        }
+        if (e.key === "ArrowDown") {
+          dispatch({ type: "move-down" });
+
+          setTimeout(() => {
+            dispatch({ type: "add-new-number" });
+          }, timeAddNewNum);
+        }
+      }
+      document.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.removeEventListener("keydown", handleKeyDown);
+      };
+    },
+    [dispatch],
+  );
 
   const styleBtn = "w-fit h-fit rounded-md bg-[#d557cb]";
   return (

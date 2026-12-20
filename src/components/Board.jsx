@@ -1,6 +1,6 @@
 export default function Board({ boardNumbers }) {
   return (
-    <div className="bg-amber-200 grid grid-cols-4 grid-rows-4 gap-2 w-full aspect-square max-w-90 max-h-90 p-5 mx-auto">
+    <div className="bg-secondary grid grid-cols-4 grid-rows-4 gap-2 w-full aspect-square max-w-90 max-h-90 p-5 mx-auto text-gray-500 rounded-md">
       {boardNumbers.map((el, i) => (
         <div
           key={i}
@@ -20,8 +20,18 @@ export default function Board({ boardNumbers }) {
                         ? "bg-tile-32"
                         : el === 64
                           ? "bg-tile-64"
-                          : "bg-red"
-          } flex items-center justify-center text-2xl font-extrabold `}
+                          : el === 128
+                            ? "bg-tile-128"
+                            : el === 256
+                              ? "bg-tile-256"
+                              : el === 512
+                                ? "bg-tile-512"
+                                : el === 1024
+                                  ? "bg-tile-1024"
+                                  : el === 2048
+                                    ? "bg-tile-2048"
+                                    : "bg-red"
+          } flex items-center justify-center text-2xl font-extrabold rounded-sm `}
         >
           {el ? el : ""}
         </div>
