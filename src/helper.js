@@ -147,6 +147,7 @@ export function createInitialArray() {
 }
 
 export function addNumToBoard(updatedBoard) {
+  if (!updatedBoard.includes(0)) return updatedBoard;
   let randomNum;
   do {
     randomNum = generateRandomNumber(16);
@@ -158,4 +159,48 @@ export function addNumToBoard(updatedBoard) {
     return cur;
   });
   return addNewNum;
+}
+
+export function hasFnishedGame(numBoard) {
+  const hasZeroToBoard = numBoard.includes(0);
+  if (hasZeroToBoard) return false;
+  let finished;
+
+  function fnMap(el, i) {
+    if ((i + 1) % 4 === 1) {
+      if (
+        el === numBoard[i + 1] ||
+        el === numBoard[i + 4] ||
+        el === numBoard[i - 4]
+      ) {
+        return "can";
+      } else {
+        return "cannot";
+      }
+    }
+    if ((i + 1) % 4 === 0) {
+      if (
+        el === numBoard[i + 4] ||
+        el === numBoard[i - 1] ||
+        el === numBoard[i - 4]
+      ) {
+        return "can";
+      } else {
+        return "cannot";
+      }
+    }
+    if (
+      el === numBoard[i + 1] ||
+      el === numBoard[i + 4] ||
+      el === numBoard[i - 4] ||
+      el === numBoard[i - 1]
+    ) {
+      return "can";
+    } else {
+      return "cannot";
+    }
+  }
+  finished = !numBoard.map(fnMap).includes("can");
+
+  return finished;
 }

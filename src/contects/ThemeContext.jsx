@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ThemeContext } from "../../hooks/useThemeContext";
+import { ThemeContext } from "../hooks/useThemeContext";
 
 export default function ThemeContextProvider({ children }) {
   const [theme, setTheme] = useState("dark");

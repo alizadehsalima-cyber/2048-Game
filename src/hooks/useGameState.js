@@ -2,6 +2,7 @@ import { useReducer } from "react";
 import {
   addNumToBoard,
   createInitialArray,
+  hasFnishedGame,
   mergeBottom,
   mergeLeft,
   mergeRight,
@@ -16,6 +17,7 @@ const initialState = {
   boardNumbers: createInitialArray(),
   score: 0,
   bestScore: 0,
+  hasFinish: false,
 };
 
 function reducer(state, action) {
@@ -33,6 +35,7 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        hasFinish: hasFnishedGame(updatedBoard),
       };
     }
 
@@ -51,6 +54,7 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        hasFinish: hasFnishedGame(updatedBoard),
       };
     }
     case "move-up": {
@@ -66,6 +70,7 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        hasFinish: hasFnishedGame(updatedBoard),
       };
     }
 
@@ -82,6 +87,7 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        hasFinish: hasFnishedGame(updatedBoard),
       };
     }
 

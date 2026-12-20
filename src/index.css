@@ -5,25 +5,28 @@
 @layer components {
   .dark {
     --color-primary: #0f4d5cb6;
-    --color-secondary: #2a9d907a;
+    --color-secondary: #2a9d90cd;
     --color-background: #232524;
+    --color-bg-toast-over: #c0bebed4;
 
-    --color-tile-4: #eaf7f1;
-    --color-tile-8: #72dce0;
-    --color-tile-16: #90cdf4;
-    --color-tile-32: #64b5f6;
+    --color-tile-2: #f7f9f8e1;
+    --color-tile-4: #eaf7f1cb;
+    --color-tile-8: #72dce0c5;
+    --color-tile-16: #90cef4af;
+    --color-tile-32: #64b4f6bd;
     --color-tile-64: #b388ff;
-    --color-tile-128: #f6c667;
-    --color-tile-256: #27a7f7;
-    --color-tile-512: #325c7e;
-    --color-tile-1024: #8c5ae1;
-    --color-tile-2048: #cf9f3e;
+    --color-tile-128: #f6c667af;
+    --color-tile-256: #27a7f7b6;
+    --color-tile-512: #325c7ec4;
+    --color-tile-1024: #8b5ae1a6;
+    --color-tile-2048: #cf9f3ebe;
   }
   .light {
     @theme {
       --color-primary: #0f4c5c;
       --color-secondary: #2a9d8f;
       --color-background: #eaf7f1;
+      --color-bg-toast-over: #c0bebe;
 
       --color-tile-2: #f7f9f8;
       --color-tile-4: #eaf7f1;
@@ -44,4 +47,5 @@
 }
 .k {
   background: linear-gradient(--color-secondary, --color-tile-1024);
+  background-color:;
 }

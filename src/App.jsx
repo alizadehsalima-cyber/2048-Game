@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import Header from "./components/Header";
 import Main from "./components/Main";
 import useThemeContext from "./hooks/useThemeContext";
-import ThemeContextProvider from "./assets/contects/ThemeContext";
+import ThemeContextProvider from "./contects/ThemeContext";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   const { theme, setTheme } = useThemeContext();
@@ -22,11 +23,12 @@ function App() {
     [theme],
   );
   return (
-    <div className="w-full bg-background">
+    <div className="w-full h-screen bg-background">
       <div className=" w-full max-w-120 mx-auto flex items-center flex-col gap-5 font-outFit ">
         <Header />
         <Main />
       </div>
+      <Toaster />
     </div>
   );
 }

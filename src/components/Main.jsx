@@ -1,28 +1,84 @@
 import GameStatus from "./GameStats";
 import Board from "./Board";
 import ButtonsMove from "./ButtonsMove";
-import { createInitialArray } from "../helper";
-import { useEffect, useReducer, useState } from "react";
+import { useEffect } from "react";
 import useGameState from "../hooks/useGameState";
-
-const initialboardNumbers = createInitialArray();
+import toast from "react-hot-toast";
+import ReactConfetti from "react-confetti";
+import { highScore } from "../data";
 
 export default function Main() {
-  // const [boardNumbers, setBoardNumbers] = useState(initialboardNumbers);
-
-  //  const [score, setScore] = useState(0);
   const { state, dispatch } = useGameState();
-  //   useEffect(
-  //     function () {
-  //
-  //       // setScore(myScore);
-  //     },
-  //     [boardNumbers],
-  //   );
+
+  useEffect(
+    function () {
+      if (state.hasFinish) {
+        toast(
+          () => (
+            <div className="font-outFit ">
+              <h3 className="text-lg text-gray-600 font-bold"> Game Over! </h3>
+              <p className="text-sm text-gray-600">
+                No more moves available. Your board is full! You lost! Try again
+              </p>
+            </div>
+          ),
+          {
+            icon: "🥲",
+            duration: 6000,
+            style: {
+              border: "1px solid #f47b57",
+              backgroundColor: "var(--color-bg-toast-over)",
+            },
+          },
+        );
+      }
+    },
+    [state.hasFinish],
+  );
+
+  useEffect(
+    function () {
+      if (state.score >= highScore) {
+        toast(
+          () => (
+            <div className="font-outFit ">
+              <h3 className="text-lg text-gray-600 font-extrabold">
+                2048 Unlocked!
+              </h3>
+              <p className="text-sm text-gray-600">
+                Congratulations! You've reached the legendary 2048 tile. You're
+                a true number master!
+                <br />
+                Keep going or start a new game?
+              </p>
+            </div>
+          ),
+          {
+            icon: "🏆",
+            duration: 10000,
+            style: {
+              border: "1px solid #43e553",
+              backgroundColor: "#e5f3e6",
+            },
+          },
+        );
+      }
+    },
+    [state.score],
+  );
+
   //console.log(state);
 
   return (
     <main className=" w-full flex flex-col gap-2">
+      {state.score >= highScore && (
+        <ReactConfetti
+          width={window.innerWidth}
+          height={window.innerHeight}
+          numberOfPieces={300}
+          recycle={false}
+        />
+      )}
       <GameStatus
         score={state.score}
         bestScore={state.bestScore}
