@@ -1,10 +1,16 @@
 export default function Board({ boardNumbers, boardSize: { col, row } }) {
-  // console.log(col, row);
-  // console.log(boardNumbers);
-
+  const styleNum = (el) => {
+    if (el > 512 && col > 6) {
+      return `text-[14px] font-semibold`;
+    }
+    if ((el > 64) & (col > 7)) {
+      return `text-[18px] font-bold`;
+    }
+    return `text-2xl font-extrabold`;
+  };
   return (
     <div
-      className={`bg-secondary grid  gap-2 max-w-full min-w-90  p-5 mx-auto text-gray-500 rounded-md`}
+      className={`bg-secondary grid   ${col > 5 ? "gap-1" : "gap-2"}  max-w-full min-w-90  ${5 < col && col <= 7 ? "p-3" : 7 < col ? "p-1.5" : "p-5"} mx-auto text-gray-500 rounded-md`}
       style={{
         gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
         gridTemplateRows: `repeat(${row}, minmax(0, 1fr))`,
@@ -40,7 +46,7 @@ export default function Board({ boardNumbers, boardSize: { col, row } }) {
                                   : el === 2048
                                     ? "bg-tile-2048"
                                     : "bg-red"
-          } flex items-center justify-center text-2xl  aspect-square font-extrabold rounded-sm  `}
+          } flex items-center justify-center aspect-square rounded-sm  ${styleNum(el)}`}
         >
           {el ? el : ""}
         </div>

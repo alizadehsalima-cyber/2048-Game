@@ -17,10 +17,11 @@
     --color-tile-64: #b388ff;
     --color-tile-128: #f6c667af;
     --color-tile-256: #27a7f7b6;
-    --color-tile-512: #325c7ec4;
-    --color-tile-1024: #8b5ae1a6;
+    --color-tile-512: #2a94ecc4;
+    --color-tile-1024: #ded1f6a6;
     --color-tile-2048: #cf9f3ebe;
   }
+
   .light {
     @theme {
       --color-primary: #0f4c5c;
@@ -36,16 +37,12 @@
       --color-tile-64: #b388ff;
       --color-tile-128: #f6c667;
       --color-tile-256: #27a7f7;
-      --color-tile-512: #325c7e;
-      --color-tile-1024: #8c5ae1;
+      --color-tile-512: #2a94ec;
+      --color-tile-1024: #ded1f6a6;
       --color-tile-2048: #cf9f3e;
     }
   }
 }
 @theme {
   --font-outFit: "Outfit", sans-serif;
-}
-.k {
-  background: linear-gradient(--color-secondary, --color-tile-1024);
-  background-color:;
 }

@@ -67,9 +67,12 @@ export default function Main() {
     },
     [score],
   );
-
-  console.log(String(boardSize.col).trim());
-  console.log(boardNumbers);
+  useEffect(
+    function () {
+      localStorage.setItem("bestScore", String(bestScore));
+    },
+    [bestScore],
+  );
 
   return (
     <main className=" w-full flex flex-col gap-2">

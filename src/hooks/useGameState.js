@@ -16,7 +16,7 @@ import {
 const initialState = {
   boardNumbers: createInitialArray(16),
   score: 0,
-  bestScore: 0,
+  bestScore: Number(localStorage.getItem("bestScore")) || 0,
   hasFinish: false,
   boardSize: { row: 4, col: 4 },
 };

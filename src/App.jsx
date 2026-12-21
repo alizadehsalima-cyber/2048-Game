@@ -7,10 +7,11 @@ import ThemeContextProvider from "./contects/ThemeContext";
 import { Toaster } from "react-hot-toast";
 
 function App() {
-  const { theme, setTheme } = useThemeContext();
+  const { theme } = useThemeContext();
 
   useEffect(
     function () {
+      localStorage.setItem("theme", theme);
       if (theme === "dark") {
         document.documentElement.classList.remove("light");
         document.documentElement.classList.add("dark");
