@@ -195,3 +195,15 @@ export function hasFnishedGame(numBoard, col = 4) {
 
   return finished;
 }
+
+export function updateStorageBestScore(myScore, bestScore, row = 4, col = 4) {
+  //console.log(row, col);
+
+  const nameboard = `best${row}${col}`;
+  if (myScore > bestScore[nameboard]) {
+    bestScore[nameboard] = myScore;
+    localStorage.setItem("bestScore", JSON.stringify(bestScore));
+    return myScore;
+  }
+  return bestScore[nameboard];
+}

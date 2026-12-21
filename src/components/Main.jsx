@@ -7,10 +7,11 @@ import toast from "react-hot-toast";
 import ReactConfetti from "react-confetti";
 import { highScore } from "../data";
 import SelectSize from "./SelectSize";
+import { useGameContext } from "../hooks/useGameContext";
 
 export default function Main() {
-  const { state, dispatch } = useGameState();
-  const { hasFinish, score, bestScore, boardNumbers, boardSize } = state;
+  //const { state, dispatch } = useGameState();
+  const { hasFinish, score, dispatch } = useGameContext();
   useEffect(
     function () {
       if (hasFinish) {
@@ -67,12 +68,6 @@ export default function Main() {
     },
     [score],
   );
-  useEffect(
-    function () {
-      localStorage.setItem("bestScore", String(bestScore));
-    },
-    [bestScore],
-  );
 
   return (
     <main className=" w-full flex flex-col gap-2">
@@ -84,10 +79,10 @@ export default function Main() {
           recycle={false}
         />
       )}
-      <GameStatus score={score} bestScore={bestScore} dispatch={dispatch} />
-      <Board boardNumbers={boardNumbers} boardSize={boardSize} />
+      <GameStatus />
+      <Board />
       <div className="flex w-full max-w-90 mx-auto">
-        <ButtonsMove boardNumbers={boardNumbers} dispatch={dispatch} />
+        <ButtonsMove />
         <SelectSize dispatch={dispatch} />
       </div>
     </main>

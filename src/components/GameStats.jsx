@@ -1,6 +1,16 @@
 import { MdRefresh } from "react-icons/md";
+import { useGameContext } from "../hooks/useGameContext";
 
-export default function GameStatus({ score, bestScore, dispatch }) {
+export default function GameStatus() {
+  const {
+    dispatch,
+    score,
+    bestScore,
+    boardSize: { col, row },
+  } = useGameContext();
+
+  const nameBoard = `best${row}${col}`;
+
   return (
     <div className="flex w-full max-w-90 mx-auto justify-between px-2">
       <div className="flex gap-2">
@@ -22,7 +32,9 @@ export default function GameStatus({ score, bestScore, dispatch }) {
           <p className="text-[10px] font-extrabold text-gray-700 uppercase">
             best
           </p>
-          <p className="text-xl font-extrabold text-gray-700">{bestScore}</p>
+          <p className="text-xl font-extrabold text-gray-700">
+            {bestScore[nameBoard]}
+          </p>
         </div>
       </div>
 

@@ -5,9 +5,12 @@ import {
   FaArrowRight,
   FaArrowUp,
 } from "react-icons/fa";
+import { useGameContext } from "../hooks/useGameContext";
 
 const timeAddNewNum = 400;
-export default function ButtonsMove({ dispatch }) {
+export default function ButtonsMove() {
+  const { dispatch } = useGameContext();
+
   function handelClickRight() {
     dispatch({ type: "move-right" });
 

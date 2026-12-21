@@ -11,12 +11,24 @@ import {
   moveLeft,
   moveRight,
   moveTop,
+  updateStorageBestScore,
 } from "../helper";
-
+const storegeScor = JSON.parse(localStorage.getItem("bestScore"));
 const initialState = {
   boardNumbers: createInitialArray(16),
   score: 0,
-  bestScore: Number(localStorage.getItem("bestScore")) || 0,
+  bestScore: {
+    best33: storegeScor.best33 || 0,
+    best43: storegeScor.best43 || 0,
+    best44: storegeScor.best44 || 0,
+    best54: storegeScor.best54 || 0,
+    best55: storegeScor.best55 || 0,
+    best66: storegeScor.best66 || 0,
+    best77: storegeScor.best77 || 0,
+    best88: storegeScor.best88 || 0,
+    best99: storegeScor.best99 || 0,
+    best1010: storegeScor.best1010 || 0,
+  },
   hasFinish: false,
   boardSize: { row: 4, col: 4 },
 };
@@ -42,11 +54,18 @@ function reducer(state, action) {
         (initial, cur) => (cur > initial ? cur : initial),
         0,
       );
+      const nameboard = `best${state.boardSize.row}${state.boardSize.col}`;
+      const newbestScore = updateStorageBestScore(
+        myScore,
+        state.bestScore,
+        state.boardSize.row,
+        state.boardSize.col,
+      );
       return {
         ...state,
         boardNumbers: updatedBoard,
         score: myScore,
-        bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        bestScore: { ...state.bestScore, [nameboard]: newbestScore },
         hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
@@ -72,11 +91,18 @@ function reducer(state, action) {
         (initial, cur) => (cur > initial ? cur : initial),
         0,
       );
+      const nameboard = `best${state.boardSize.row}${state.boardSize.col}`;
+      const newbestScore = updateStorageBestScore(
+        myScore,
+        state.bestScore,
+        state.boardSize.row,
+        state.boardSize.col,
+      );
       return {
         ...state,
         boardNumbers: updatedBoard,
         score: myScore,
-        bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        bestScore: { ...state.bestScore, [nameboard]: newbestScore },
         hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
@@ -92,11 +118,18 @@ function reducer(state, action) {
         (initial, cur) => (cur > initial ? cur : initial),
         0,
       );
+      const nameboard = `best${state.boardSize.row}${state.boardSize.col}`;
+      const newbestScore = updateStorageBestScore(
+        myScore,
+        state.bestScore,
+        state.boardSize.row,
+        state.boardSize.col,
+      );
       return {
         ...state,
         boardNumbers: updatedBoard,
         score: myScore,
-        bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        bestScore: { ...state.bestScore, [nameboard]: newbestScore },
         hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
@@ -113,11 +146,18 @@ function reducer(state, action) {
         (initial, cur) => (cur > initial ? cur : initial),
         0,
       );
+      const nameboard = `best${state.boardSize.row}${state.boardSize.col}`;
+      const newbestScore = updateStorageBestScore(
+        myScore,
+        state.bestScore,
+        state.boardSize.row,
+        state.boardSize.col,
+      );
       return {
         ...state,
         boardNumbers: updatedBoard,
         score: myScore,
-        bestScore: myScore > state.bestScore ? myScore : state.bestScore,
+        bestScore: { ...state.bestScore, [nameboard]: newbestScore },
         hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }

@@ -1,4 +1,11 @@
-export default function Board({ boardNumbers, boardSize: { col, row } }) {
+import { useGameContext } from "../hooks/useGameContext";
+
+export default function Board() {
+  const {
+    boardNumbers,
+    boardSize: { col, row },
+  } = useGameContext();
+
   const styleNum = (el) => {
     if (el > 512 && col > 6) {
       return `text-[14px] font-semibold`;
