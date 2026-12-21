@@ -6,13 +6,14 @@ import useGameState from "../hooks/useGameState";
 import toast from "react-hot-toast";
 import ReactConfetti from "react-confetti";
 import { highScore } from "../data";
+import SelectSize from "./SelectSize";
 
 export default function Main() {
   const { state, dispatch } = useGameState();
-
+  const { hasFinish, score, bestScore, boardNumbers, boardSize } = state;
   useEffect(
     function () {
-      if (state.hasFinish) {
+      if (hasFinish) {
         toast(
           () => (
             <div className="font-outFit ">
@@ -33,12 +34,12 @@ export default function Main() {
         );
       }
     },
-    [state.hasFinish],
+    [hasFinish],
   );
 
   useEffect(
     function () {
-      if (state.score >= highScore) {
+      if (score >= highScore) {
         toast(
           () => (
             <div className="font-outFit ">
@@ -64,14 +65,15 @@ export default function Main() {
         );
       }
     },
-    [state.score],
+    [score],
   );
 
-  //console.log(state);
+  console.log(String(boardSize.col).trim());
+  console.log(boardNumbers);
 
   return (
     <main className=" w-full flex flex-col gap-2">
-      {state.score >= highScore && (
+      {score >= highScore && (
         <ReactConfetti
           width={window.innerWidth}
           height={window.innerHeight}
@@ -79,13 +81,12 @@ export default function Main() {
           recycle={false}
         />
       )}
-      <GameStatus
-        score={state.score}
-        bestScore={state.bestScore}
-        dispatch={dispatch}
-      />
-      <Board boardNumbers={state.boardNumbers} />
-      <ButtonsMove boardNumbers={state.boardNumbers} dispatch={dispatch} />
+      <GameStatus score={score} bestScore={bestScore} dispatch={dispatch} />
+      <Board boardNumbers={boardNumbers} boardSize={boardSize} />
+      <div className="flex w-full max-w-90 mx-auto">
+        <ButtonsMove boardNumbers={boardNumbers} dispatch={dispatch} />
+        <SelectSize dispatch={dispatch} />
+      </div>
     </main>
   );
 }

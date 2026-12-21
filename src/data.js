@@ -1,1 +1,1 @@
-export const highScore = 2048;
+export const highScore = 1024;

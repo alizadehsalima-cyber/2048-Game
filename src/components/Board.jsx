@@ -1,6 +1,15 @@
-export default function Board({ boardNumbers }) {
+export default function Board({ boardNumbers, boardSize: { col, row } }) {
+  // console.log(col, row);
+  // console.log(boardNumbers);
+
   return (
-    <div className="bg-secondary grid grid-cols-4 grid-rows-4 gap-2 w-full aspect-square max-w-90 max-h-90 p-5 mx-auto text-gray-500 rounded-md">
+    <div
+      className={`bg-secondary grid  gap-2 max-w-full min-w-90  p-5 mx-auto text-gray-500 rounded-md`}
+      style={{
+        gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
+        gridTemplateRows: `repeat(${row}, minmax(0, 1fr))`,
+      }}
+    >
       {boardNumbers.map((el, i) => (
         <div
           key={i}
@@ -31,7 +40,7 @@ export default function Board({ boardNumbers }) {
                                   : el === 2048
                                     ? "bg-tile-2048"
                                     : "bg-red"
-          } flex items-center justify-center text-2xl font-extrabold rounded-sm `}
+          } flex items-center justify-center text-2xl  aspect-square font-extrabold rounded-sm  `}
         >
           {el ? el : ""}
         </div>

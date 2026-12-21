@@ -14,18 +14,30 @@ import {
 } from "../helper";
 
 const initialState = {
-  boardNumbers: createInitialArray(),
+  boardNumbers: createInitialArray(16),
   score: 0,
   bestScore: 0,
   hasFinish: false,
+  boardSize: { row: 4, col: 4 },
 };
 
 function reducer(state, action) {
   switch (action.type) {
-    case "move-left": {
-      let updatedBoard = moveLeft(state.boardNumbers);
-      updatedBoard = mergeLeft(updatedBoard, state.boardNumbers.length);
-      updatedBoard = moveLeft(state.boardNumbers, updatedBoard);
+    case "move-right": {
+      let updatedBoard = moveRight(
+        state.boardNumbers,
+        state.boardSize.col,
+        state.boardSize.row,
+      );
+
+      updatedBoard = mergeRight(updatedBoard, state.boardSize.col);
+
+      updatedBoard = moveRight(
+        state.boardNumbers,
+        state.boardSize.col,
+        state.boardSize.row,
+        updatedBoard,
+      );
       const myScore = updatedBoard.reduce(
         (initial, cur) => (cur > initial ? cur : initial),
         0,
@@ -35,16 +47,27 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
-        hasFinish: hasFnishedGame(updatedBoard),
+        hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
 
-    case "move-right": {
-      let updatedBoard = moveRight(state.boardNumbers);
-
-      updatedBoard = mergeRight(updatedBoard, state.boardNumbers.length);
-
-      updatedBoard = moveRight(state.boardNumbers, updatedBoard);
+    case "move-left": {
+      let updatedBoard = moveLeft(
+        state.boardNumbers,
+        state.boardSize.col,
+        state.boardSize.row,
+      );
+      updatedBoard = mergeLeft(
+        updatedBoard,
+        state.boardSize.col,
+        state.boardSize.row,
+      );
+      updatedBoard = moveLeft(
+        state.boardNumbers,
+        state.boardSize.col,
+        state.boardSize.row,
+        updatedBoard,
+      );
       const myScore = updatedBoard.reduce(
         (initial, cur) => (cur > initial ? cur : initial),
         0,
@@ -54,13 +77,17 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
-        hasFinish: hasFnishedGame(updatedBoard),
+        hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
     case "move-up": {
-      let updatedBoard = moveTop(state.boardNumbers);
-      updatedBoard = mergeTop(updatedBoard);
-      updatedBoard = moveTop(state.boardNumbers, updatedBoard);
+      let updatedBoard = moveTop(state.boardNumbers, state.boardSize.col);
+      updatedBoard = mergeTop(updatedBoard, state.boardSize.col);
+      updatedBoard = moveTop(
+        state.boardNumbers,
+        state.boardSize.col,
+        updatedBoard,
+      );
       const myScore = updatedBoard.reduce(
         (initial, cur) => (cur > initial ? cur : initial),
         0,
@@ -70,14 +97,18 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
-        hasFinish: hasFnishedGame(updatedBoard),
+        hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
 
     case "move-down": {
-      let updatedBoard = moveBottom(state.boardNumbers);
-      updatedBoard = mergeBottom(updatedBoard);
-      updatedBoard = moveBottom(state.boardNumbers, updatedBoard);
+      let updatedBoard = moveBottom(state.boardNumbers, state.boardSize.col);
+      updatedBoard = mergeBottom(updatedBoard, state.boardSize.col);
+      updatedBoard = moveBottom(
+        state.boardNumbers,
+        state.boardSize.col,
+        updatedBoard,
+      );
       const myScore = updatedBoard.reduce(
         (initial, cur) => (cur > initial ? cur : initial),
         0,
@@ -87,7 +118,7 @@ function reducer(state, action) {
         boardNumbers: updatedBoard,
         score: myScore,
         bestScore: myScore > state.bestScore ? myScore : state.bestScore,
-        hasFinish: hasFnishedGame(updatedBoard),
+        hasFinish: hasFnishedGame(updatedBoard, state.boardSize.col),
       };
     }
 
@@ -96,7 +127,24 @@ function reducer(state, action) {
       return { ...state, boardNumbers: updatedBoard2 };
     }
     case "new-game": {
-      return { ...state, boardNumbers: createInitialArray(), score: 0 };
+      return {
+        ...state,
+        boardNumbers: createInitialArray(
+          state.boardSize.col * state.boardSize.row,
+        ),
+        score: 0,
+      };
+    }
+    case "board-size": {
+      const newRow = Number(action.payload.split("*")[0]);
+      const newCol = Number(action.payload.split("*")[1]);
+
+      return {
+        ...state,
+        boardSize: { row: newRow, col: newCol },
+        boardNumbers: createInitialArray(newCol * newRow),
+        score: 0,
+      };
     }
   }
 }
