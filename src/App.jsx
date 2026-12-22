@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 
-import Header from "./components/Header";
 import Main from "./components/Main";
 import useThemeContext from "./hooks/useThemeContext";
-import ThemeContextProvider from "./contects/ThemeContext";
+
 import { Toaster } from "react-hot-toast";
 import GameStateProvider from "./contects/GameStateProvider";
 
@@ -26,11 +25,9 @@ function App() {
   );
   return (
     <GameStateProvider>
-      <div className="w-full h-screen bg-background">
-        <div className=" w-full max-w-120 mx-auto flex items-center flex-col gap-5 font-outFit ">
-          <Header />
-          <Main />
-        </div>
+      <div className="w-full h-screen font-outFit bg-background flex items-center">
+        <Main />
+
         <Toaster />
       </div>
     </GameStateProvider>

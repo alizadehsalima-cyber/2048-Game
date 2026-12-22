@@ -13,11 +13,11 @@ export default function Board() {
     if ((el > 64) & (col > 7)) {
       return `text-[18px] font-bold`;
     }
-    return `text-2xl font-extrabold`;
+    return `text-2xl font-bold`;
   };
   return (
     <div
-      className={`bg-secondary grid   ${col > 5 ? "gap-1" : "gap-2"}  max-w-full min-w-90  ${5 < col && col <= 7 ? "p-3" : 7 < col ? "p-1.5" : "p-5"} mx-auto text-gray-500 rounded-md`}
+      className={`bg-background-board grid   ${col > 5 ? "gap-1" : "gap-2"}  max-w-full min-w-90  ${5 < col && col <= 7 ? "p-3" : 7 < col ? "p-1.5" : "p-5"} mx-auto  rounded-md`}
       style={{
         gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
         gridTemplateRows: `repeat(${row}, minmax(0, 1fr))`,
@@ -29,31 +29,31 @@ export default function Board() {
           id="1"
           className={`${
             el === 0
-              ? "bg-white"
+              ? "bg-empty-cell"
               : el === 2
-                ? "bg-tile-2"
+                ? "bg-tile-2 text-[#2a2f5c]"
                 : el === 4
-                  ? "bg-tile-4"
+                  ? "bg-tile-4 text-[1f2447]"
                   : el === 8
-                    ? "bg-tile-8"
+                    ? "bg-tile-8 text-[1f2447]"
                     : el === 16
-                      ? "bg-tile-16"
+                      ? "bg-tile-16 text-[#e8ebff]"
                       : el === 32
-                        ? "bg-tile-32"
+                        ? "bg-tile-32 text-[#e8ebff]"
                         : el === 64
-                          ? "bg-tile-64"
+                          ? "bg-tile-64 text-[#e8ebff]"
                           : el === 128
-                            ? "bg-tile-128"
+                            ? "bg-tile-128 text-background-board"
                             : el === 256
-                              ? "bg-tile-256"
+                              ? "bg-tile-256 text-background-board"
                               : el === 512
-                                ? "bg-tile-512"
+                                ? "bg-tile-512 text-background-board"
                                 : el === 1024
-                                  ? "bg-tile-1024"
+                                  ? "bg-tile-1024 text-background-board"
                                   : el === 2048
-                                    ? "bg-tile-2048"
-                                    : "bg-red"
-          } flex items-center justify-center aspect-square rounded-sm  ${styleNum(el)}`}
+                                    ? "bg-tile-2048 text-background-board"
+                                    : "bg-red-300"
+          } flex items-center justify-center aspect-square rounded-lg  ${styleNum(el)}`}
         >
           {el ? el : ""}
         </div>

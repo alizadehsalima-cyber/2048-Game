@@ -82,9 +82,10 @@ export default function ButtonsMove() {
     [dispatch],
   );
 
-  const styleBtn = "w-fit h-fit rounded-md bg-[#d557cb]";
+  const styleBtn =
+    "w-fit h-fit rounded-md bg-secondary text-tx-primary p-4 active:animate-ping";
   return (
-    <div className=" grid grid-cols-3 grid-rows-3 w-fit mx-auto">
+    <div className=" grid grid-cols-3 grid-rows-2 gap-2">
       <button
         onClick={handelClickRight}
         className={` p-2  row-start-2 row-end-3 col-start-3 col-end-4 ${styleBtn} `}
@@ -105,7 +106,7 @@ export default function ButtonsMove() {
       </button>
       <button
         onClick={handelClickBottom}
-        className={` p-2 row-start-3 row-end-4 col-start-2 col-end-3 ${styleBtn}`}
+        className={` p-2 row-start-2 row-end-3 col-start-2 col-end-3 ${styleBtn}`}
       >
         <FaArrowDown />
       </button>

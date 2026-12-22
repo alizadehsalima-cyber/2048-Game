@@ -70,7 +70,7 @@ export default function Main() {
   );
 
   return (
-    <main className=" w-full flex flex-col gap-2">
+    <main className=" w-full h-fit max-w-120 mx-auto my-auto  flex flex-col gap-2">
       {score >= highScore && (
         <ReactConfetti
           width={window.innerWidth}
@@ -81,7 +81,7 @@ export default function Main() {
       )}
       <GameStatus />
       <Board />
-      <div className="flex w-full max-w-90 mx-auto">
+      <div className="flex w-full max-w-90 mx-auto justify-between items-center">
         <ButtonsMove />
         <SelectSize dispatch={dispatch} />
       </div>

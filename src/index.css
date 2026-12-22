@@ -4,45 +4,82 @@
 
 @layer components {
   .dark {
-    --color-primary: #0f4d5cb6;
-    --color-secondary: #2a9d90cd;
-    --color-background: #232524;
+    --color-primary: #232850;
+    --color-secondary: #2f3570;
+    --color-background: #161a33;
+    --color-background-board: #1f2447;
+
     --color-bg-toast-over: #c0bebed4;
 
-    --color-tile-2: #f7f9f8e1;
-    --color-tile-4: #eaf7f1cb;
-    --color-tile-8: #72dce0c5;
-    --color-tile-16: #90cef4af;
-    --color-tile-32: #64b4f6bd;
-    --color-tile-64: #b388ff;
-    --color-tile-128: #f6c667af;
-    --color-tile-256: #27a7f7b6;
-    --color-tile-512: #2a94ecc4;
-    --color-tile-1024: #ded1f6a6;
+    --color-tx-primary: #e8ebff;
+    --color-tx-secondary: #8a92c9;
+    --color-tx-bestscore: #ffd166;
+
+    --color-empty-cell: #2a2f5c;
+    --color-tile-2: #c9d1ff;
+    --color-tile-4: #a9b6ff;
+    --color-tile-8: #8a97f5;
+    --color-tile-16: #7a78e8;
+    --color-tile-32: #9b6fe0;
+    --color-tile-64: #c26bd1;
+    --color-tile-128: #e56fae;
+    --color-tile-256: #f0707f;
+    --color-tile-512: #f58a5c;
+    --color-tile-1024: #f7ad4a;
     --color-tile-2048: #cf9f3ebe;
   }
 
   .light {
     @theme {
-      --color-primary: #0f4c5c;
-      --color-secondary: #2a9d8f;
-      --color-background: #eaf7f1;
-      --color-bg-toast-over: #c0bebe;
+      --color-primary: #e6e8fb;
+      --color-secondary: #d3d7f7;
+      --color-background: #f4f5ff;
+      --color-background-board: #d9d3f5;
 
-      --color-tile-2: #f7f9f8;
-      --color-tile-4: #eaf7f1;
-      --color-tile-8: #72dce0;
-      --color-tile-16: #90cdf4;
-      --color-tile-32: #64b5f6;
-      --color-tile-64: #b388ff;
-      --color-tile-128: #f6c667;
-      --color-tile-256: #27a7f7;
-      --color-tile-512: #2a94ec;
-      --color-tile-1024: #ded1f6a6;
-      --color-tile-2048: #cf9f3e;
+      --color-bg-toast-over: #c0bebed4;
+
+      --color-tx-primary: #232850;
+      --color-tx-secondary: #6a71a8;
+      --color-tx-bestscore: #9a5b0f;
+
+      --color-empty-cell: #c8cdee;
+      --color-tile-2: #ffffff;
+      --color-tile-4: #a9b6ff;
+      --color-tile-8: #8a97f5;
+      --color-tile-16: #7a78e8;
+      --color-tile-32: #9b6fe0;
+      --color-tile-64: #c26bd1;
+      --color-tile-128: #e56fae;
+      --color-tile-256: #f0707f;
+      --color-tile-512: #f58a5c;
+      --color-tile-1024: #f7ad4a;
+      --color-tile-2048: #cf9f3ebe;
     }
+  }
+}
+@layer base {
+  * {
+    @apply transition-colors duration-500 ease-in-out;
   }
 }
 @theme {
   --font-outFit: "Outfit", sans-serif;
+  @keyframes rotate-once {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+button:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+.refresh {
+  animation: rotate-once 0.6s ease-in-out;
+}
+.refresh1 {
+  animation: rotate-once 0.5s ease-in-out;
 }
