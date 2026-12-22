@@ -1,16 +1,47 @@
-# React + Vite
+# 2048
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## ✨ Features
 
-Currently, two official plugins are available:
+A customizable 2048 game built with React. Supports boards up to 10×10, dark and light themes, and a separate best score for each board size.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌐 Live Demo
 
-## React Compiler
+**[Play it live](https://2048-game-proplus.vercel.app)**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📸 Screenshots
 
-## Expanding the ESLint configuration
+### Dark mode
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![2048 game screenshots](./screenshots/darkMode.png)
+
+### Light mode
+
+![2048 game screenshots](./screenshots/lightMode.png)
+
+### Other board sizes
+
+<p align="center">
+  <img src="./screenshots/board5-4.png" width="45%" alt="2048 game screenshots" />
+  <img src="./screenshots/board8-8.png" width="45%" alt="2048 game screenshots" />
+</p>
+
+## 🛠️ Tech Stack
+
+- React
+- JavaScript
+- Tailwind CSS
+- Vite
+- React Context API
+- CSS Animations
+
+## 💻 Running Locally
+
+To run this project locally, follow these steps:
+
+```bash
+git clone https://github.com/alizadehsalima-cyber/2048-Game.git
+cd 2048-Game
+npm install
+npm run dev
+‍‍‍
+```
