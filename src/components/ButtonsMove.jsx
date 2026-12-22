@@ -83,7 +83,7 @@ export default function ButtonsMove() {
   );
 
   const styleBtn =
-    "w-fit h-fit rounded-md bg-secondary text-tx-primary p-4 active:animate-ping";
+    "w-fit h-fit rounded-md bg-secondary text-tx-primary p-4 active:animate-[ping_0.5s_ease-in-out_1]";
   return (
     <div className=" grid grid-cols-3 grid-rows-2 gap-2">
       <button
