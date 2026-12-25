@@ -1,116 +1,74 @@
-export function moveRight(currentBoard, col = 4, row = 4, workingBoard = []) {
-  let tempBoard = workingBoard.length ? workingBoard : currentBoard.slice();
-  for (let j = 0; j < row + 1; j++) {
-    for (let i = 0; i < currentBoard.length; i++) {
+export function merge(workingBoard, direction = "right", col = 4) {
+  if (direction === "right" || direction === "left") {
+    for (let i = 0; i < workingBoard.length; i++) {
       if ((i + 1) % col === 0) continue;
 
-      if (tempBoard[i] > 0 && tempBoard[i + 1] === 0) {
-        let tempBoard2 = tempBoard.slice();
-        tempBoard[i] = 0;
-        tempBoard[i + 1] = tempBoard2[i];
+      if (workingBoard[i] > 0 && workingBoard[i] === workingBoard[i + 1]) {
+        workingBoard[i] = workingBoard[i] * 2;
+        workingBoard[i + 1] = 0;
+        i += 1;
       }
     }
+    return workingBoard;
   }
-  return tempBoard;
-}
-
-export function mergeRight(currentBoard, col = 4) {
-  for (let i = 0; i < currentBoard.length; i++) {
-    if ((i + 1) % col === 0) continue;
-    if (currentBoard[i] > 0 && currentBoard[i] === currentBoard[i + 1]) {
-      currentBoard[i] = 0;
-      currentBoard[i + 1] = currentBoard[i + 1] * 2;
-      i += 1;
-    }
-  }
-  return currentBoard;
-}
-
-export function moveLeft(currentBoard, col = 4, row = 4, workingBoard = []) {
-  let tempBoard = workingBoard.length ? workingBoard : currentBoard.slice();
-  for (let j = 0; j < row + 1; j++) {
-    for (let i = 0; i < currentBoard.length; i++) {
-      if ((i + 1) % col === 1) continue;
-
-      if (tempBoard[i] > 0 && tempBoard[i - 1] === 0) {
-        tempBoard[i - 1] = tempBoard[i];
-        tempBoard[i] = 0;
+  if (direction === "up" || direction === "down") {
+    for (let i = 0; i < workingBoard.length; i++) {
+      if (workingBoard[i] > 0 && workingBoard[i - col] === workingBoard[i]) {
+        workingBoard[i - col] = workingBoard[i - col] * 2;
+        workingBoard[i] = 0;
       }
     }
+
+    return workingBoard;
   }
-  return tempBoard;
 }
 
-export function mergeLeft(currentBoard, col = 4) {
-  for (let i = currentBoard.length - 1; i >= 0; i--) {
-    if ((i + 1) % col === 1) continue;
+export function move(workingBoard, direction = "right", col = 4, row = 4) {
+  if (direction === "right" || direction === "left") {
+    for (let j = 0; j < col + 1; j++) {
+      for (let i = 0; i < workingBoard.length; i++) {
+        if ((i + 1) % col === 0) continue;
 
-    if (currentBoard[i] > 0 && currentBoard[i] === currentBoard[i - 1]) {
-      //console.log(i);
-      currentBoard[i] = 0;
-      currentBoard[i - 1] = currentBoard[i - 1] * 2;
-      i -= 1;
-    }
-  }
-  return currentBoard;
-}
-
-export function moveTop(currentBoard, col = 4, workingBoard = []) {
-  let tempBoard = workingBoard.length ? workingBoard : currentBoard.slice();
-  for (let j = 0; j < currentBoard.length; j++) {
-    for (let i = 0; i < currentBoard.length; i++) {
-      //if ((i + 1) % 4 === 1) continue;
-
-      if (tempBoard[i] === 0 && tempBoard[i + col] > 0) {
-        tempBoard[i] = tempBoard[i + col];
-        tempBoard[i + col] = 0;
-        break;
+        if (workingBoard[i] === 0 && workingBoard[i + 1] > 0) {
+          workingBoard[i] = workingBoard[i + 1];
+          workingBoard[i + 1] = 0;
+          i += 1;
+        }
       }
     }
+    return workingBoard;
   }
-
-  return tempBoard;
-}
-
-export function mergeTop(currentBoard, col = 4) {
-  let tempBoard = currentBoard;
-
-  for (let i = currentBoard.length; i >= 0; i--) {
-    if (tempBoard[i] > 0 && tempBoard[i + col] === tempBoard[i]) {
-      tempBoard[i + col] = tempBoard[i] * 2;
-      tempBoard[i] = 0;
-    }
-  }
-
-  return tempBoard;
-}
-
-export function moveBottom(currentBoard, col = 4, workingBoard = []) {
-  let tempBoard = workingBoard.length ? workingBoard : currentBoard.slice();
-  for (let j = 0; j < currentBoard.length; j++) {
-    for (let i = 0; i < currentBoard.length; i++) {
-      if (tempBoard[i] > 0 && tempBoard[i + col] === 0) {
-        tempBoard[i + col] = tempBoard[i];
-        tempBoard[i] = 0;
-
-        break;
+  if (direction === "up" || direction === "down") {
+    for (let j = 0; j < row + 1; j++) {
+      for (let i = 0; i < workingBoard.length; i++) {
+        if (workingBoard[i] === 0 && workingBoard[i + col] > 0) {
+          workingBoard[i] = workingBoard[i + col];
+          workingBoard[i + col] = 0;
+        }
       }
     }
+    return workingBoard;
   }
-
-  return tempBoard;
 }
 
-export function mergeBottom(currentBoard, col = 4) {
-  let tempBoard = currentBoard;
+export function moveAndMerge(
+  currentBoard,
+  direction = "right",
+  col = 4,
+  row = 4,
+) {
+  const workingBoard =
+    direction === "left" || direction === "up"
+      ? currentBoard
+      : currentBoard.reverse();
 
-  for (let i = 0; i < currentBoard.length; i++) {
-    if (tempBoard[i] > 0 && tempBoard[i - col] === tempBoard[i]) {
-      tempBoard[i - col] = tempBoard[i] * 2;
-      tempBoard[i] = 0;
-    }
-  }
-
+  let tempBoard = move(workingBoard, direction, col, row);
+  tempBoard = merge(tempBoard, direction, col);
+  tempBoard = move(tempBoard, direction, col, row);
+  tempBoard =
+    direction === "left" || direction === "up"
+      ? tempBoard
+      : tempBoard.reverse();
   return tempBoard;
 }
 
@@ -154,6 +112,7 @@ export function addNumToBoard(updatedBoard) {
 
 export function hasFnishedGame(numBoard, col = 4) {
   const hasZeroToBoard = numBoard.includes(0);
+
   if (hasZeroToBoard) return false;
   let finished;
 

@@ -2,7 +2,6 @@ import GameStatus from "./GameStats";
 import Board from "./Board";
 import ButtonsMove from "./ButtonsMove";
 import { useEffect } from "react";
-import useGameState from "../hooks/useGameState";
 import toast from "react-hot-toast";
 import ReactConfetti from "react-confetti";
 import { highScore } from "../data";

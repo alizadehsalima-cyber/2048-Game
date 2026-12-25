@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import {
   FaArrowDown,
   FaArrowLeft,
@@ -9,20 +9,20 @@ import { useGameContext } from "../hooks/useGameContext";
 
 const timeAddNewNum = 400;
 export default function ButtonsMove() {
-  const { dispatch } = useGameContext();
+  const { dispatch, boardNumbers } = useGameContext();
 
   function handelClickRight() {
     dispatch({ type: "move-right" });
 
     setTimeout(() => {
-      dispatch({ type: "add-new-number" });
+      dispatch({ type: "add-new-number", payload: boardNumbers });
     }, timeAddNewNum);
   }
   function handelClickLeft() {
     dispatch({ type: "move-left" });
 
     setTimeout(() => {
-      dispatch({ type: "add-new-number" });
+      dispatch({ type: "add-new-number", payload: boardNumbers });
     }, timeAddNewNum);
   }
 
@@ -30,7 +30,7 @@ export default function ButtonsMove() {
     dispatch({ type: "move-up" });
 
     setTimeout(() => {
-      dispatch({ type: "add-new-number" });
+      dispatch({ type: "add-new-number", payload: boardNumbers });
     }, timeAddNewNum);
   }
 
@@ -38,39 +38,40 @@ export default function ButtonsMove() {
     dispatch({ type: "move-down" });
 
     setTimeout(() => {
-      dispatch({ type: "add-new-number" });
+      dispatch({ type: "add-new-number", payload: boardNumbers });
     }, timeAddNewNum);
   }
 
   useEffect(
     function () {
       function handleKeyDown(e) {
+        e.preventDefault();
         if (e.key === "ArrowLeft") {
           dispatch({ type: "move-left" });
 
           setTimeout(() => {
-            dispatch({ type: "add-new-number" });
+            dispatch({ type: "add-new-number", payload: boardNumbers });
           }, timeAddNewNum);
         }
         if (e.key === "ArrowRight") {
           dispatch({ type: "move-right" });
 
           setTimeout(() => {
-            dispatch({ type: "add-new-number" });
+            dispatch({ type: "add-new-number", payload: boardNumbers });
           }, timeAddNewNum);
         }
         if (e.key === "ArrowUp") {
           dispatch({ type: "move-up" });
 
           setTimeout(() => {
-            dispatch({ type: "add-new-number" });
+            dispatch({ type: "add-new-number", payload: boardNumbers });
           }, timeAddNewNum);
         }
         if (e.key === "ArrowDown") {
           dispatch({ type: "move-down" });
 
           setTimeout(() => {
-            dispatch({ type: "add-new-number" });
+            dispatch({ type: "add-new-number", payload: boardNumbers });
           }, timeAddNewNum);
         }
       }
@@ -79,7 +80,7 @@ export default function ButtonsMove() {
         document.removeEventListener("keydown", handleKeyDown);
       };
     },
-    [dispatch],
+    [dispatch, boardNumbers],
   );
 
   const styleBtn =
