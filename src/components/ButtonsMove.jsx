@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import {
   FaArrowDown,
   FaArrowLeft,
@@ -7,7 +7,7 @@ import {
 } from "react-icons/fa";
 import { useGameContext } from "../hooks/useGameContext";
 
-const timeAddNewNum = 400;
+export const timeAddNewNum = 400;
 export default function ButtonsMove() {
   const { dispatch, boardNumbers } = useGameContext();
 
@@ -82,6 +82,10 @@ export default function ButtonsMove() {
     },
     [dispatch, boardNumbers],
   );
+
+  // useEffect(function () {
+  //   window.addEventListener("s");
+  // }, []);
 
   const styleBtn =
     "w-fit h-fit rounded-md bg-secondary text-tx-primary p-4 active:animate-[ping_0.5s_ease-in-out_1]";

@@ -1,10 +1,90 @@
+import { useState } from "react";
 import { useGameContext } from "../hooks/useGameContext";
+import { timeAddNewNum } from "./ButtonsMove";
 
 export default function Board() {
   const {
     boardNumbers,
+    dispatch,
     boardSize: { col, row },
   } = useGameContext();
+  const [coordinatesTuchStart, setCoordinatesTuchStart] = useState({
+    clientX: 0,
+    clientY: 0,
+  });
+
+  function handelTochStart(e) {
+    setCoordinatesTuchStart({
+      clientX: e.touches[0].clientX,
+      clientY: e.touches[0].clientY,
+    });
+  }
+  function handelTochEnd(e) {
+    //console.log(e.changedTouches[0].clientX);
+
+    const coordinatesTuchEnd = {
+      clientX: e.changedTouches[0].clientX,
+      clientY: e.changedTouches[0].clientY,
+    };
+    if (
+      coordinatesTuchStart.clientX - coordinatesTuchEnd.clientX < 0 &&
+      Math.abs(coordinatesTuchStart.clientX - coordinatesTuchEnd.clientX) >
+        50 &&
+      Math.abs(coordinatesTuchStart.clientY - coordinatesTuchEnd.clientY) < 30
+    ) {
+      dispatch({ type: "move-right" });
+
+      setTimeout(() => {
+        dispatch({ type: "add-new-number", payload: boardNumbers });
+      }, timeAddNewNum);
+    }
+
+    if (
+      coordinatesTuchStart.clientX - coordinatesTuchEnd.clientX > 0 &&
+      Math.abs(coordinatesTuchStart.clientX - coordinatesTuchEnd.clientX) >
+        50 &&
+      Math.abs(coordinatesTuchStart.clientY - coordinatesTuchEnd.clientY) < 30
+    ) {
+      dispatch({ type: "move-left" });
+
+      setTimeout(() => {
+        dispatch({ type: "add-new-number", payload: boardNumbers });
+      }, timeAddNewNum);
+    }
+
+    if (
+      coordinatesTuchStart.clientY - coordinatesTuchEnd.clientY > 0 &&
+      Math.abs(coordinatesTuchStart.clientY - coordinatesTuchEnd.clientY) >
+        50 &&
+      Math.abs(coordinatesTuchStart.clientX - coordinatesTuchEnd.clientX) < 30
+    ) {
+      dispatch({ type: "move-up" });
+
+      setTimeout(() => {
+        dispatch({ type: "add-new-number", payload: boardNumbers });
+      }, timeAddNewNum);
+    }
+
+    if (
+      coordinatesTuchStart.clientY - coordinatesTuchEnd.clientY < 0 &&
+      Math.abs(coordinatesTuchStart.clientY - coordinatesTuchEnd.clientY) >
+        50 &&
+      Math.abs(coordinatesTuchStart.clientX - coordinatesTuchEnd.clientX) < 30
+    ) {
+      dispatch({ type: "move-down" });
+
+      setTimeout(() => {
+        dispatch({ type: "add-new-number", payload: boardNumbers });
+      }, timeAddNewNum);
+    }
+  }
+
+  // useEffect(
+  //   function () {
+  //     console.log(coordinatesTuchStart);
+  //   },
+  //   [coordinatesTuchStart],
+  // );
 
   const styleNum = (el) => {
     if (el > 512 && col > 6) {
@@ -17,7 +97,9 @@ export default function Board() {
   };
   return (
     <div
-      className={`bg-background-board grid   ${col > 5 ? "gap-1" : "gap-2"}  max-w-full min-w-90  ${5 < col && col <= 7 ? "p-3" : 7 < col ? "p-1.5" : "p-5"} mx-auto  rounded-md`}
+      onTouchStart={handelTochStart}
+      onTouchEnd={handelTochEnd}
+      className={`swipe-box bg-background-board grid   ${col > 5 ? "gap-1" : "gap-2"}  max-w-full min-w-90  ${5 < col && col <= 7 ? "p-3" : 7 < col ? "p-1.5" : "p-5"} mx-auto  rounded-md`}
       style={{
         gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
         gridTemplateRows: `repeat(${row}, minmax(0, 1fr))`,

@@ -83,3 +83,6 @@ button:hover {
 .refresh1 {
   animation: rotate-once 0.5s ease-in-out;
 }
+.swipe-box {
+  touch-action: none;
+}
